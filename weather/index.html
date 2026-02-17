@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather 1:1</title>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0ea5e9">
+  <link rel="apple-touch-icon" href="./icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ObHavo">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    
+    [data-isday="1"] #dayCard { display:flex; }
+    [data-isday="1"] #nightCard { display:none; }
+
+    [data-isday="0"] #nightCard { display:flex; }
+    [data-isday="0"] #dayCard { display:none; }
+  </style>
+</head>
+
+<body id="app" data-isday=""
+ class="min-h-screen flex flex-col items-center justify-center gap-6 bg-white pt-10">
+
+  
+  <div class="flex gap-3">
+    <input class="input_city px-4 py-2 rounded-xl border shadow outline-none"
+           placeholder="City name">
+    <button class="btn_search px-6 py-2 rounded-xl text-white font-semibold
+                   bg-gradient-to-r from-sky-400 to-cyan-400 shadow">
+      Search
+    </button>
+  </div>
+
+  
+  <div id="dayCard"
+   class="hidden w-[640px] h-[150px] rounded-[28px] px-6
+          bg-gradient-to-r from-[#22c1f1] to-[#4facfe]
+          shadow-[0_25px_50px_rgba(0,170,255,0.45)]
+          text-white flex items-center justify-between">
+
+    
+    <div>
+      <p class="text-sm opacity-90">📍 <span class="city_name"></span></p>
+      <div class="flex items-center gap-4 mt-2">
+        <span class="text-4xl">☀️</span>
+        <span class="temp text-6xl font-light"></span>
+      </div>
+      <p class="text-sm opacity-80 mt-1 time_text"></p>
+    </div>
+
+    
+    <span class="px-4 py-1 rounded-full bg-green-500 text-sm font-semibold">
+      26 Good
+    </span>
+
+    
+    <div class="border-l border-white/40 pl-6 text-right">
+      <p class="week_day text-sm opacity-80">Mon <span class="ml-2">More ›</span></p>
+      <div class="text-3xl mt-2">🌧</div>
+      <p class="text-sm mt-1">10 / 17°</p>
+    </div>
+  </div>
+
+  <div id="nightCard"
+   class="hidden w-[640px] h-[150px] rounded-[28px] px-6
+          bg-gradient-to-r from-[#0f3c57] via-[#154e6b] to-[#0b2f44]
+          shadow-[0_25px_50px_rgba(0,0,0,0.6)]
+          text-white flex items-center justify-between">
+
+    
+    <div>
+      <p class="text-sm opacity-90">📍 <span class="city_name"></span></p>
+      <div class="flex items-center gap-4 mt-2">
+        <span class="text-4xl">🌙</span>
+        <span class="temp text-6xl font-light"></span>
+      </div>
+      <p class="text-sm opacity-80 mt-1 time_text"></p>
+    </div>
+
+    
+    <span class="px-4 py-1 rounded-full bg-green-500 text-sm font-semibold">
+      26 Good
+    </span>
+
+    
+    <div class="border-l border-white/30 pl-6 text-right">
+      <p class="week_day text-sm opacity-80">Mon <span class="ml-2">More ›</span></p>
+      <div class="text-3xl mt-2">🌧</div>
+      <p class="text-sm mt-1">10 / 17°</p>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
